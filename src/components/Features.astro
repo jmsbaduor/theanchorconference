@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Container from './Container.astro';
+import { FEATURES } from '../data/conference';
+
+/*
+ * The export lays these out as a Webflow quick-stack: 3 columns x 2 rows with
+ * two empty cells, giving a staggered diagonal. The empties are display:none
+ * below 992px, where it becomes a plain 2-column grid (1 column below 480px).
+ * Reproduced here with explicit column starts instead of filler elements.
+ */
+const PLACEMENT = [
+  'lg:col-start-1 lg:row-start-1',
+  'lg:col-start-2 lg:row-start-1',
+  'lg:col-start-2 lg:row-start-2',
+  'lg:col-start-3 lg:row-start-2',
+];
+---
+
+<section
+  class="relative overflow-clip bg-[#e65a00] bg-[url('/patterns/pattern-section.png')] bg-position-[50%_100%] bg-no-repeat"
+>
+  <Container>
+    <div class="py-16 md:py-24 lg:py-32">
+      <div class="pb-16 md:pb-24 lg:pb-32">
+        <div class="relative aspect-[1440/809]">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/KMLq9hGiLZY?rel=0&controls=1&autoplay=0&mute=0&start=0"
+            title="Anchor Conference - Scott Nichols"
+            loading="lazy"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            class="absolute inset-0 size-full border-0"></iframe>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          FEATURES.map((feature, index) => (
+            <article
+              data-reveal
+              class:list={[
+                'bg-brand relative flex h-full w-full flex-col items-start justify-between overflow-clip p-4 lg:p-8',
+                PLACEMENT[index],
+              ]}
+            >
+              <Image
+                src={feature.image}
+                alt=""
+                loading="lazy"
+                format="avif"
+                widths={[500, 633]}
+                sizes="(max-width: 633px) 100vw, 633px"
+                class="absolute inset-0 h-[110%] w-full object-cover"
+              />
+              <div class="relative flex h-full w-full flex-col items-start justify-between gap-44 lg:gap-72">
+                <div class="ml-auto max-w-56">
+                  <p>{feature.blurb}</p>
+                </div>
+                <h3 class="text-lg leading-[1.4] font-semibold sm:text-base md:text-2xl">
+                  {feature.title}
+                </h3>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

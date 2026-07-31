@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Container from './Container.astro';
+import heroImage from '../assets/hero-image_1.avif';
+import { REGISTER_URL } from '../data/conference';
+---
+
+<section class="relative overflow-clip text-white">
+  <Container>
+    <div
+      class="relative z-1 flex max-h-[60rem] min-h-svh flex-col items-start justify-between gap-4 pt-16 pb-16 sm:gap-8 sm:pt-12 sm:pb-12 md:pb-24"
+    >
+      <div class="py-16 md:py-24 lg:py-32">
+        <div data-reveal class="w-full max-w-(--container-measure-xlarge)">
+          <p class="text-brand mb-4 text-base font-semibold uppercase md:text-xl">
+            August 19 - 20, 2026
+          </p>
+          <h1
+            class="mb-4 text-[10vw] leading-[1.1] font-bold sm:text-[11vw] lg:text-[5.5rem]"
+          >
+            Anchor Conference 2026: Gospel-Rooted Leadership
+          </h1>
+          <p class="text-base md:text-xl">
+            Steadfast in Christ, Transforming the Church.<br />Join us in Accra, Ghana!
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-4 md:mt-12">
+            <a
+              href={REGISTER_URL}
+              target="_blank"
+              rel="noopener"
+              class="bg-brand px-8 py-4 text-center font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Register Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <blockquote
+        data-reveal
+        class="max-w-none py-8 text-left font-(family-name:--font-serif) text-xl italic sm:text-2xl md:ml-auto md:max-w-[29rem] md:text-right"
+      >
+        <p>
+          &ldquo;We have this as a sure and steadfast anchor of the soul, a hope that
+          enters into the inner place behind the curtain.&rdquo;
+          <span class="opacity-60">— Hebrews 6:19 (ESV)</span>
+        </p>
+      </blockquote>
+    </div>
+  </Container>
+
+  <!-- Image, then the radial vignette above it — matching the export's stacking. -->
+  <div class="absolute inset-0 z-0 bg-black/50">
+    <Image
+      src={heroImage}
+      alt=""
+      loading="eager"
+      format="avif"
+      widths={[500, 800, 1440]}
+      sizes="(max-width: 1440px) 100vw, 1440px"
+      class="absolute inset-0 size-full object-cover"
+    />
+    <div class="absolute inset-0 z-1 bg-[radial-gradient(circle,transparent,#000_81%)]">
+    </div>
+  </div>
+</section>

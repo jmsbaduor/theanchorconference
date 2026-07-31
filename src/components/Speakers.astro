@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Container from './Container.astro';
+import { SPEAKERS } from '../data/conference';
+---
+
+<section
+  id="speakers"
+  class="bg-blue relative overflow-clip bg-[url('/patterns/pattern-2.png')] bg-position-[0_0] bg-no-repeat"
+>
+  <Container>
+    <div class="py-16 md:py-24 lg:py-32">
+      <div class="pb-12 md:pb-16 lg:pb-20">
+        <div
+          class="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-x-12 md:gap-y-8 lg:gap-x-20 lg:gap-y-16"
+        >
+          <h2 class="text-3xl leading-[1.2] font-semibold md:text-5xl">
+            Meet our speakers
+          </h2>
+          <p class="text-base md:text-xl">
+            Learn from pastors, leaders, and resource persons committed to
+            Gospel-centered transformation.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-20">
+        {
+          SPEAKERS.map((speaker) => (
+            <article class="w-full">
+              <Image
+                src={speaker.image}
+                alt={`Portrait of ${speaker.name}`}
+                loading="lazy"
+                format="avif"
+                widths={[500, 800, 1610]}
+                sizes="(max-width: 1610px) 100vw, 1610px"
+                class="aspect-square w-full object-cover"
+              />
+              <div class="pt-5 md:pt-8">
+                <h3 class="mb-2 text-lg leading-[1.4] font-semibold sm:text-base md:text-2xl">
+                  {speaker.name}
+                </h3>
+                <p class="text-base md:text-xl">{speaker.affiliation}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

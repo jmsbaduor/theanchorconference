@@ -1,0 +1,37 @@
+---
+import Container from './Container.astro';
+
+/*
+ * Shared by the "Secure Your Spot" and "Get in Touch" sections, which are the
+ * same cta25 block in the export with different copy and buttons.
+ */
+interface Props {
+  id?: string;
+  heading: string;
+  body: string;
+  note: string;
+}
+
+const { id, heading, body, note } = Astro.props;
+---
+
+<section id={id} class="relative overflow-clip">
+  <Container>
+    <div class="py-16 md:py-24 lg:py-32">
+      <div class="text-center">
+        <div class="mx-auto w-full max-w-(--container-measure-medium)">
+          <h2 class="mb-4 text-3xl leading-[1.2] font-semibold md:text-5xl">
+            {heading}
+          </h2>
+          <p class="text-base md:text-xl">{body}</p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-4 md:mt-8">
+            <slot />
+          </div>
+          <div class="pt-4">
+            <p class="text-sm opacity-60">{note}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

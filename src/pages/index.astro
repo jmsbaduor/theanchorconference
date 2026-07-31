@@ -1,28 +1,63 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Features from '../components/Features.astro';
+import Schedule from '../components/Schedule.astro';
+import Speakers from '../components/Speakers.astro';
+import Cta from '../components/Cta.astro';
+import Venue from '../components/Venue.astro';
+import Watermark from '../components/Watermark.astro';
+import { REGISTER_URL, EMAIL_URL, PHONE, PHONE_URL } from '../data/conference';
 ---
 
 <Layout>
-  <main
-    class="mx-auto flex min-h-screen max-w-(--container-large) flex-col justify-center px-5 py-(--spacing-section-lg)"
-  >
-    <p class="font-(family-name:--font-serif) text-h4 italic text-brand">
-      Anchor Conference
-    </p>
-    <h1 class="mt-4 text-h2 font-bold md:text-h1">
-      Anchored in Truth: Gospel Leadership for Turbulent Times
-    </h1>
-    <p class="mt-6 max-w-(--container-small) text-h5 text-neutral-lighter">
-      Astro + Tailwind scaffold is live. Section-by-section conversion of the
-      Webflow export comes next — the original is kept in <code class="text-brand"
-        >reference/</code
-      > for pixel diffing.
-    </p>
-    <a
-      href="https://paystack.com/pay/anchor-conf"
-      class="mt-10 inline-flex w-fit items-center bg-brand px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+  <Nav />
+  <main>
+    <Hero />
+    <About />
+    <Features />
+    <Schedule />
+    <Speakers />
+
+    <Cta
+      heading="Secure Your Spot at Anchor Conference"
+      body="Invest in your leadership, your team, and the future of your church."
+      note="You will be redirected to a registration and payment portal"
     >
-      Register
-    </a>
+      <a
+        href={REGISTER_URL}
+        target="_blank"
+        rel="noopener"
+        class="bg-brand px-10 py-5 text-center text-lg font-semibold text-white uppercase transition-transform duration-400 hover:scale-90 md:px-16 md:py-8 md:text-2xl"
+      >
+        Register for GHC100 only
+      </a>
+    </Cta>
+
+    <Venue />
+
+    <Cta
+      id="contact"
+      heading="Get in Touch"
+      body="We're here to answer your questions and help you plan your Anchor Conference experience."
+      note="Our team will get back to you within 24 hours when you send an email"
+    >
+      <a
+        href={EMAIL_URL}
+        class="bg-brand px-8 py-4 text-center font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        Send an email
+      </a>
+      <a
+        href={PHONE_URL}
+        class="bg-neutral-darker px-8 py-4 text-center font-semibold text-white transition-opacity hover:opacity-90"
+      >
+        Call us: {PHONE}
+      </a>
+    </Cta>
+
+    <Watermark />
   </main>
 </Layout>

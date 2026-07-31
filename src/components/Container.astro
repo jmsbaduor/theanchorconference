@@ -1,0 +1,17 @@
+---
+/*
+ * Webflow's `padding-global` + `container-large` pairing, which wraps every
+ * section: 1.25rem gutters below 768px, 2.5rem above, 74rem max width.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class="relative px-5 md:px-10">
+  <div class:list={['mx-auto w-full max-w-(--container-large)', className]}>
+    <slot />
+  </div>
+</div>

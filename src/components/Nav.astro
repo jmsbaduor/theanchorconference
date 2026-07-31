@@ -1,0 +1,149 @@
+---
+import Logo from './Logo.astro';
+import { NAV_LINKS, REGISTER_URL } from '../data/conference';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-999 flex min-h-16 w-full items-center bg-black px-[5%] md:min-h-18"
+>
+  <div
+    class="mx-auto flex h-full w-full max-w-(--container-large) items-center justify-between gap-4 lg:grid lg:grid-cols-[0.375fr_1fr_0.375fr]"
+  >
+    <a
+      href="/"
+      aria-label="Anchor Conference — home"
+      class="max-w-[110px] shrink-0 sm:max-w-none"
+    >
+      <Logo class="h-auto w-[140px] max-w-full" />
+    </a>
+
+    <!-- Full-screen panel below 992px, inline row from 992px up. -->
+    <nav
+      id="primary-nav"
+      aria-label="Primary"
+      data-nav-panel
+      data-open="false"
+      class="fixed inset-x-0 top-16 bottom-0 flex-col items-center justify-center overflow-auto bg-black pb-26 md:top-18 lg:static lg:flex-row lg:justify-center lg:overflow-visible lg:pb-0"
+    >
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="hover:text-brand px-4 py-3 text-lg font-medium text-white transition-colors lg:py-2 lg:text-base"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-4 flex shrink-0 items-center gap-[0.7rem] justify-self-end sm:gap-4">
+      <a
+        href={REGISTER_URL}
+        target="_blank"
+        rel="noopener"
+        class="bg-brand px-4 py-1 text-center font-semibold tracking-[-0.03em] text-white transition-opacity hover:opacity-90 sm:tracking-normal md:px-6 md:py-2"
+      >
+        Register now
+      </a>
+
+      <button
+        type="button"
+        data-nav-toggle
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        class="-mr-2 flex size-12 flex-col items-center justify-center gap-[5px] lg:hidden"
+      >
+        <span class="sr-only">Menu</span>
+        <span
+          data-bar="top"
+          aria-hidden="true"
+          class="block h-0.5 w-6 origin-center bg-white transition-transform duration-300"
+        ></span>
+        <span
+          data-bar="mid"
+          aria-hidden="true"
+          class="block h-0.5 w-6 bg-white transition-opacity duration-300"></span>
+        <span
+          data-bar="bot"
+          aria-hidden="true"
+          class="block h-0.5 w-6 origin-center bg-white transition-transform duration-300"
+        ></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  /*
+   * Open/closed is driven by `data-open`, not the `hidden` attribute or a
+   * utility class: Tailwind v4's preflight sets `[hidden] { display: none
+   * !important }`, which no media query can override. From 992px the nav is
+   * always laid out inline regardless of state.
+   */
+  [data-nav-panel] {
+    display: none;
+  }
+
+  [data-nav-panel][data-open='true'] {
+    display: flex;
+  }
+
+  @media (min-width: 992px) {
+    [data-nav-panel],
+    [data-nav-panel][data-open='true'] {
+      display: flex;
+    }
+  }
+
+  [data-nav-toggle][aria-expanded='true'] [data-bar='top'] {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  [data-nav-toggle][aria-expanded='true'] [data-bar='mid'] {
+    opacity: 0;
+  }
+
+  [data-nav-toggle][aria-expanded='true'] [data-bar='bot'] {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  // The only client-side JavaScript on the site. Webflow spent 195KB of
+  // jQuery + webflow.js on this; an accessible disclosure needs about 25 lines.
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+
+  if (toggle && panel) {
+    const desktop = window.matchMedia('(min-width: 992px)');
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.dataset.open = String(open);
+      // Stop the page scrolling behind the full-screen panel.
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Anchor links should close the panel and let the jump through.
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Resizing up to desktop must not leave the body scroll-locked.
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

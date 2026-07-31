@@ -17,12 +17,12 @@ The dev server runs at `localhost:4321`.
 
 ## Commands
 
-| Command | Action |
-| :--- | :--- |
-| `pnpm install` | Install dependencies |
-| `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build to `./dist/` |
-| `pnpm preview` | Preview the build locally |
+| Command          | Action                                 |
+| :--------------- | :------------------------------------- |
+| `pnpm install`   | Install dependencies                   |
+| `pnpm dev`       | Dev server at `localhost:4321`         |
+| `pnpm build`     | Production build to `./dist/`          |
+| `pnpm preview`   | Preview the build locally              |
 | `pnpm astro ...` | Astro CLI (`astro add`, `astro check`) |
 
 ## Layout

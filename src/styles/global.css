@@ -46,18 +46,51 @@
   --text-h6: 1rem;
   --text-h6--line-height: 1.5;
 
-  /* Containers — Webflow client-first equivalents */
+  /*
+   * Webflow has two distinct width scales and they do not line up — mixing
+   * them silently changes where headings wrap.
+   *   `container-*`   page gutters, used by the section wrappers
+   *   `max-width-*`   content measure, used inside a section
+   */
   --container-small: 48rem;
   --container-medium: 64rem;
   --container-large: 74rem;
 
-  /* Section rhythm */
-  --spacing-section-sm: 3rem;
-  --spacing-section-md: 5rem;
-  --spacing-section-lg: 8rem;
+  --container-measure-small: 20rem;
+  --container-measure-medium: 32rem;
+  --container-measure-large: 48rem;
+  --container-measure-xlarge: 64rem;
+
+  /*
+   * Breakpoints mirror Webflow's, so its max-width overrides invert cleanly
+   * into Tailwind's min-width utilities:
+   *   base  ≤479px   Webflow mobile
+   *   sm:   ≥480px   Webflow mobile landscape
+   *   md:   ≥768px   Webflow tablet
+   *   lg:   ≥992px   Webflow desktop
+   */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1280px;
 }
 
 @layer base {
+  /*
+   * Replaces Lenis. `scroll-padding-top` keeps anchor targets clear of the
+   * fixed navbar, which is 4rem tall below 768px and 4.5rem above.
+   */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
   /* Webflow's global-styles embed, carried over. */
   body {
     background-color: #000;
@@ -78,9 +111,34 @@
     outline-offset: 0.125rem;
   }
 
-  /* The export fades six blocks in from opacity:0 via Webflow IX2. We will
-     reproduce that with CSS scroll-driven animation rather than the 195KB
-     jQuery + webflow.js bundle. Reduced motion is honoured here. */
+  /*
+   * The export fades six blocks in from opacity:0 via Webflow IX2. This is the
+   * CSS scroll-driven equivalent — no jQuery, no webflow.js, no IntersectionObserver.
+   *
+   * Guarded on @supports so browsers without animation-timeline simply render
+   * the content at full opacity rather than leaving it invisible.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal] {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 35%;
+      }
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -1,0 +1,67 @@
+---
+import Container from './Container.astro';
+import { SCHEDULE } from '../data/conference';
+---
+
+<section id="schedule" class="relative overflow-clip">
+  <Container>
+    <div class="py-16 md:py-24 lg:py-32">
+      <div
+        class="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-x-12 md:gap-y-8 lg:gap-x-20 lg:gap-y-16"
+      >
+        <h2 class="text-3xl leading-[1.2] font-semibold md:text-5xl">
+          Conference Schedule
+        </h2>
+        <p class="text-base md:text-xl">
+          Equipping you with biblical wisdom, practical tools, and spiritual renewal.
+          The outline for the event:
+        </p>
+      </div>
+
+      <div class="pt-12 md:pt-16 lg:pt-20">
+        {
+          SCHEDULE.map((day) => (
+            <div>
+              <div class="grid grid-cols-[0.5fr_1fr] sm:grid-cols-[0.25fr_1fr]">
+                <div
+                  class:list={[
+                    'flex items-center p-4 text-base font-semibold uppercase md:p-8 md:text-xl',
+                    day.accent === 'blue' ? 'bg-blue' : 'bg-brand',
+                  ]}
+                >
+                  <p>{day.day}</p>
+                </div>
+                <div class="bg-neutral-darker flex items-center p-4 text-base font-semibold uppercase md:p-8 md:text-xl">
+                  <p>{day.date}</p>
+                </div>
+              </div>
+
+              {day.sessions.map((session, index) => (
+                <div
+                  class:list={[
+                    'bg-neutral-darkest grid grid-cols-1 items-start gap-6 px-6 py-12 sm:px-8 sm:py-8 md:grid-cols-2 md:gap-24 md:px-16 md:py-20',
+                    index === 0 && 'border-neutral-dark border-b',
+                  ]}
+                >
+                  <h3 class="text-lg leading-[1.4] font-semibold sm:text-base md:text-2xl">
+                    {session.title}
+                  </h3>
+                  <div>
+                    <p>
+                      <strong>Key Focus:</strong> {session.focus}
+                    </p>
+                    <ol class="mt-6 list-inside list-decimal">
+                      {session.points.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
