@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens lifted verbatim from the Webflow export
+ * (reference/css/anchor-conf.css :root) so the Tailwind rewrite stays
+ * pixel-faithful to the approved design. Change values here, not inline.
+ */
+@theme {
+  /* Brand */
+  --color-brand: #fe6807;
+  --color-blue: #0553fe;
+  --color-blue-light: #d9e5ff;
+  --color-blue-dark: #080331;
+  --color-pink-light: #ffaefe;
+  --color-pink-dark: #3c043b;
+
+  /* Neutrals */
+  --color-neutral-darkest: #111;
+  --color-neutral-darker: #222;
+  --color-neutral-dark: #444;
+  --color-neutral: #666;
+  --color-neutral-light: #aaa;
+  --color-neutral-lighter: #ccc;
+  --color-neutral-lightest: #eee;
+
+  /* System */
+  --color-success: #cef5ca;
+  --color-success-dark: #114e0b;
+  --color-warning: #fcf8d8;
+  --color-warning-dark: #5e5515;
+  --color-error: #f8e4e4;
+  --color-error-dark: #3b0b0b;
+  --color-focus: #2d62ff;
+
+  /* Type scale — matches Webflow's h1–h6 */
+  --text-h1: 4rem;
+  --text-h1--line-height: 1.1;
+  --text-h2: 3rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 2rem;
+  --text-h3--line-height: 1.2;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 1.4;
+  --text-h5: 1.25rem;
+  --text-h5--line-height: 1.5;
+  --text-h6: 1rem;
+  --text-h6--line-height: 1.5;
+
+  /* Containers — Webflow client-first equivalents */
+  --container-small: 48rem;
+  --container-medium: 64rem;
+  --container-large: 74rem;
+
+  /* Section rhythm */
+  --spacing-section-sm: 3rem;
+  --spacing-section-md: 5rem;
+  --spacing-section-lg: 8rem;
+}
+
+@layer base {
+  /* Webflow's global-styles embed, carried over. */
+  body {
+    background-color: #000;
+    color: #fff;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Keyboard focus ring, matching the export. */
+  *[tabindex]:focus-visible,
+  input[type='file']:focus-visible {
+    outline: 0.125rem solid var(--color-focus);
+    outline-offset: 0.125rem;
+  }
+
+  /* The export fades six blocks in from opacity:0 via Webflow IX2. We will
+     reproduce that with CSS scroll-driven animation rather than the 195KB
+     jQuery + webflow.js bundle. Reduced motion is honoured here. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
