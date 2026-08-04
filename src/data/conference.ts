@@ -12,10 +12,11 @@ import mawuliImg from '../assets/Mawuli_1.avif';
 
 export const REGISTER_URL = 'https://paystack.com/pay/anchor-conf';
 export const MAP_URL = 'https://maps.app.goo.gl/aT4DxTqgppwfQm4X9';
+export const EVENT_DATE = 'September 17–18, 2026 · 9 AM';
 export const EMAIL_URL =
   'mailto:info@gracecentre.church?subject=About%20Anchor%20Conference';
-export const PHONE = '+233 244010863';
-export const PHONE_URL = 'tel:+233244010863';
+export const PHONE = '+233 (0) 27 434 3535';
+export const PHONE_URL = 'tel:+233274343535';
 
 export const NAV_LINKS = [
   { href: '#about', label: 'About' },
@@ -71,7 +72,7 @@ export interface ScheduleDay {
 export const SCHEDULE: ScheduleDay[] = [
   {
     day: 'Day 1',
-    date: 'August 19, 2026',
+    date: 'September 17, 2026',
     accent: 'blue',
     sessions: [
       {
@@ -99,7 +100,7 @@ export const SCHEDULE: ScheduleDay[] = [
   },
   {
     day: 'Day 2',
-    date: 'August 20, 2026',
+    date: 'September 18, 2026',
     accent: 'brand',
     sessions: [
       {

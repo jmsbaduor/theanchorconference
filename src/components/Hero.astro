@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Container from './Container.astro';
 import heroImage from '../assets/hero-image_1.avif';
-import { REGISTER_URL } from '../data/conference';
+import { EVENT_DATE, REGISTER_URL } from '../data/conference';
 ---
 
 <section class="relative overflow-clip text-white">
@@ -13,7 +13,7 @@ import { REGISTER_URL } from '../data/conference';
       <div class="py-16 md:py-24 lg:py-32">
         <div data-reveal class="w-full max-w-(--container-measure-xlarge)">
           <p class="text-brand mb-4 text-base font-semibold uppercase md:text-xl">
-            August 19 - 20, 2026
+            {EVENT_DATE}
           </p>
           <h1
             class="mb-4 text-[10vw] leading-[1.1] font-bold sm:text-[11vw] lg:text-[5.5rem]"
